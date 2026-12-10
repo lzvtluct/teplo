@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тепло | Праздники для детей</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-color: #f8f9fa;      
+    --text-main: #1e293b;     
+    --text-light: #64748b;    
+    --primary: #ff7b54;       /* Оранжевый акцент */
+    --primary-hover: #ff5722;
+    --secondary: #4ade80;     /* Зеленый (кнопка) */
+    --card-bg: #ffffff;
+    --shadow: 0 10px 30px rgba(0,0,0,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Nunito', sans-serif; scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    overflow-x: hidden;
+  }
+
+  /* --- НАВИГАЦИЯ --- */
+  .navbar {
+    position: fixed;
+    top: 0; left: 0; width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+
+  .logo { font-size: 1.8rem; font-weight: 800; color: var(--primary); letter-spacing: 1px; }
+  
+  .nav-links { display: flex; gap: 30px; }
+  .nav-links a {
+    text-decoration: none; color: var(--text-main); font-weight: 600; font-size: 1.05rem;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--primary); }
+
+  .btn-nav {
+    background: var(--primary); color: white; border: none; padding: 10px 25px;
+    border-radius: 30px; font-size: 1rem; font-weight: 600; cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-nav:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(255, 123, 84, 0.4); }
+
+  /* --- ГЛАВНЫЙ ЭКРАН (HERO) --- */
+  .hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(135deg, #fff3eb, #f0fdf4);
+    position: relative;
+    overflow: hidden;
+    padding: 0 20px;
+  }
+
+  .hero h1 {
+    font-size: 4.5rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    line-height: 1.1;
+    color: var(--text-main);
+    animation: slideUp 1s ease-out;
+  }
+
+  .hero p {
+    font-size: 1.3rem;
+    color: var(--text-light);
+    max-width: 600px;
+    margin: 0 auto 40px;
+    animation: slideUp 1s ease-out 0.2s both;
+  }
+
+  .btn-main {
+    background: var(--secondary); color: #1a3c24; border: none; 
+    padding: 18px 50px; font-size: 1.2rem; border-radius: 50px; 
+    font-weight: 800; cursor: pointer; box-shadow: 0 10px 20px rgba(74, 222, 128, 0.4);
+    transition: all 0.3s;
+    animation: slideUp 1s ease-out 0.4s both;
+  }
+  .btn-main:hover { transform: translateY(-5px); box-shadow: 0 15px 25px rgba(74, 222, 128, 0.6); }
+
+  /* Плавающие шарики (анимация) */
+  .bubble {
+    position: absolute; border-radius: 50%; background: var(--primary); opacity: 0.1;
+    animation: float 6s infinite ease-in-out;
+  }
+  .b1 { width: 100px; height: 100px; top: 20%; left: 10%; }
+  .b2 { width: 150px; height: 150px; bottom: 20%; right: 10%; animation-delay: 2s; }
+  .b3 { width: 80px; height: 80px; top: 50%; left: 50%; animation-delay: 4s; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.1); }
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* --- СЕКЦИИ (Псевдо-страницы) --- */
+  .section { padding: 100px 20px; max-width: 1200px; margin: 0 auto; display: none; opacity: 0; transition: opacity 0.5s; }
+  .section.active { display: block; opacity: 1; animation: fadeIn 0.5s ease-out; }
+  
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  .section-title { font-size: 2.5rem; font-weight: 800; margin-bottom: 40px; text-align: center; }
+
+  /* --- УСЛУГИ --- */
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+  .card {
+    background: var(--card-bg); border-radius: 24px; padding: 40px 30px;
+    text-align: center; box-shadow: var(--shadow); transition: transform 0.3s;
+  }
+  .card:hover { transform: translateY(-10px); }
+  .card-icon { font-size: 3rem; margin-bottom: 20px; }
+  .card h3 { font-size: 1.5rem; margin-bottom: 15px; }
+  .card p { color: var(--text-light); margin-bottom: 25px; }
+  .price { font-size: 1.8rem; font-weight: 800; color: var(--primary); }
+
+  /* --- ГАЛЕРЕЯ --- */
+  .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+  .gallery-img {
+    width: 100%; height: 250px; object-fit: cover; border-radius: 20px;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .gallery-img:hover { transform: scale(1.03); box-shadow: 0 15px 30px rgba(0,0,0,0.15); }
+
+  /* --- ОТЗЫВЫ --- */
+  .review-card {
+    background: white; padding: 30px; border-radius: 20px; box-shadow: var(--shadow);
+    border-left: 5px solid var(--primary);
+  }
+  .review-text { font-style: italic; margin-bottom: 15px; color: var(--text-light); }
+  .review-author { font-weight: 800; color: var(--text-main); }
+
+  /* --- МОДАЛЬНОЕ ОКНО БРОНИРОВАНИЯ --- */
+  .modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5); backdrop-filter: blur(5px);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; visibility: hidden; transition: all 0.3s ease; z-index: 2000;
+  }
+  .modal-overlay.active { opacity: 1; visibility: visible; }
+
+  .modal-content {
+    background: white; width: 100%; max-width: 500px; padding: 40px;
+    border-radius: 24px; position: relative; transform: scale(0.8); transition: transform 0.3s ease;
+  }
+  .modal-overlay.active .modal-content { transform: scale(1); }
+
+  .close-btn {
+    position: absolute; top: 20px; right: 20px; background: none; border: none;
+    font-size: 1.5rem; cursor: pointer; color: var(--text-light);
+  }
+
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; margin-bottom: 8px; font-weight: 600; }
+  .form-group input, .form-group select {
+    width: 100%; padding: 12px 15px; border: 2px solid #e2e8f0;
+    border-radius: 12px; font-size: 1rem; font-family: inherit; outline: none; transition: border-color 0.3s;
+  }
+  .form-group input:focus, .form-group select:focus { border-color: var(--primary); }
+
+  .btn-submit {
+    width: 100%; background: var(--primary); color: white; border: none;
+    padding: 15px; font-size: 1.1rem; font-weight: bold; border-radius: 12px;
+    cursor: pointer; transition: background 0.3s; margin-top: 10px;
+  }
+  .btn-submit:hover { background: var(--primary-hover); }
+
+  /* Состояние загрузки и успеха */
+  .success-msg { display: none; text-align: center; padding: 20px 0; }
+  .success-msg h3 { color: var(--secondary); font-size: 1.8rem; margin-bottom: 10px; }
+
+  /* --- ПОДВАЛ --- */
+  .footer {
+    text-align: center; padding: 40px; background: #1e293b; color: #94a3b8; font-size: 0.9rem;
+  }
+  .footer a { color: var(--primary); text-decoration: none; }
+
+  @media (max-width: 768px) {
+    .navbar { padding: 15px 20px; flex-direction: column; gap: 15px; }
+    .hero h1 { font-size: 2.8rem; }
+    .nav-links { gap: 15px; font-size: 0.9rem; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- НАВИГАЦИЯ -->
+  <nav class="navbar">
+    <div class="logo">Тепло</div>
+    <div class="nav-links">
+      <a href="#" onclick="showPage('home')">Главная</a>
+      <a href="#" onclick="showPage('gallery')">Галерея</a>
+      <a href="#" onclick="showPage('reviews')">Отзывы</a>
+    </div>
+    <button class="btn-nav" onclick="openModal()">Забронировать</button>
+  </nav>
+
+  <!-- ГЛАВНАЯ (HERO) -->
+  <header class="hero" id="home">
+    <div class="bubble b1"></div>
+    <div class="bubble b2"></div>
+    <div class="bubble b3"></div>
+    <div>
+      <h1>Праздник, который<br>запомнится навсегда</h1>
+      <p>Уютное пространство для детских дней рождения и семейных торжеств в Металлострое.</p>
+      <button class="btn-main" onclick="openModal()">Забронировать дату</button>
+    </div>
+  </header>
+
+  <!-- СЕКЦИЯ: УСЛУГИ (По умолчанию скрыта, показывается как часть главной) -->
+  <section class="section active" id="services-section">
+    <h2 class="section-title">Наши форматы</h2>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-icon">🎉</div>
+        <h3>Праздник "Под ключ"</h3>
+        <p>Аниматоры, шоу мыльных пузырей, декор и сладкий стол. Мы берем все хлопоты на себя.</p>
+        <div class="price">от 15 000 ₽</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏠</div>
+        <h3>Аренда зала</h3>
+        <p>Только пространство для вашего мероприятия. Вы можете пригласить своих подрядчиков.</p>
+        <div class="price">от 3 000 ₽/час</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎨</div>
+        <h3>Мастер-классы</h3>
+        <p>Творческие занятия для детей: рисование, лепка, кулинарные уроки в уютной атмосфере.</p>
+        <div class="price">от 800 ₽/чел</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- СЕКЦИЯ: ГАЛЕРЕЯ -->
+  <section class="section" id="gallery">
+    <h2 class="section-title">Атмосфера «Тепло»</h2>
+    <div class="gallery-grid">
+      <img src="https://images.unsplash.com/photo-1530103862676-de8892bc8b63?q=80&w=600&auto=format&fit=crop" class="gallery-img" alt="Праздник">
+      <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?q=80&w=600&auto=format&fit=crop" class="gallery-img" alt="Декор">
+      <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?q=80&w=600&auto=format&fit=crop" class="gallery-img" alt="Дети">
+      <img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?q=80&w=600&auto=format&fit=crop" class="gallery-img" alt="Сладости">
+    </div>
+  </section>
+
+  <!-- СЕКЦИЯ: ОТЗЫВЫ -->
+  <section class="section" id="reviews">
+    <h2 class="section-title">Что говорят родители</h2>
+    <div class="grid-3">
+      <div class="review-card">
+        <p class="review-text">«Отмечали дочке 5 лет. Пространство просто волшебное! Аниматоры — профессионалы, дети были в восторге. Очень уютно и по-домашнему».</p>
+        <div class="review-author">— Мария, мама Алисы</div>
+      </div>
+      <div class="review-card">
+        <p class="review-text">«Снимали зал для выпускного в садике. Места хватило всем, родители в восторге от организации. Обязательно вернемся».</p>
+        <div class="review-author">— Дмитрий, папа Артема</div>
+      </div>
+      <div class="review-card">
+        <p class="review-text">«Очень понравился мастер-класс по рисованию. Ребенок был занят, а мы с мамами смогли спокойно попить кофе. Спасибо!»</p>
+        <div class="review-author">— Екатерина</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- МОДАЛЬНОЕ ОКНО БРОНИРОВАНИЯ -->
+  <div class="modal-overlay" id="bookingModal">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal()">✕</button>
+      
+      <div id="formContainer">
+        <h2 style="margin-bottom: 20px; text-align: center;">Оставить заявку</h2>
+        <p style="text-align: center; color: var(--text-light); margin-bottom: 30px;">Менеджер свяжется с вами в течение 15 минут</p>
+        
+        <form id="bookingForm">
+          <div class="form-group">
+            <label>Ваше имя</label>
+            <input type="text" placeholder="Как к вам обращаться?" required>
+          </div>
+          <div class="form-group">
+            <label>Телефон</label>
+            <input type="tel" placeholder="+7 (___) ___-__-__" required>
+          </div>
+          <div class="form-group">
+            <label>Дата праздника</label>
+            <input type="date" required>
+          </div>
+          <div class="form-group">
+            <label>Формат</label>
+            <select required>
+              <option value="">Выберите формат</option>
+              <option value="all">Праздник "Под ключ"</option>
+              <option value="rent">Аренда зала</option>
+              <option value="master">Мастер-класс</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-submit" id="submitBtn">Отправить заявку</button>
+        </form>
+      </div>
+
+      <!-- Сообщение об успехе -->
+      <div class="success-msg" id="successMsg">
+        <div style="font-size: 4rem; margin-bottom: 10px;">🎉</div>
+        <h3>Заявка отправлена!</h3>
+        <p style="color: var(--text-light);">Мы свяжемся с вами в ближайшее время, чтобы обсудить детали.</p>
+        <button class="btn-submit" style="margin-top: 20px; background: var(--text-main);" onclick="closeModal()">Отлично</button>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>© 2026 Пространство «Тепло» | п. Металлострой, Полевая ул., 12</p>
+    <p style="margin-top: 10px;">Сайт создан: <a href="#">Твое Имя</a></p>
+  </footer>
+
+  <script>
+    // 1. ЛОГИКА ПЕРЕКЛЮЧЕНИЯ СТРАНИЦ (SPA)
+    function showPage(pageId) {
+      // Скрываем все секции, кроме Главной (Hero) и Услуг
+      document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+      
+      // Если выбрана Галерея или Отзывы
+      if (pageId !== 'home') {
+        document.getElementById(pageId).classList.add('active');
+        // Скроллим вниз к контенту
+        window.scrollTo({ top: window.innerHeight - 80, behavior: 'smooth' });
+      } else {
+        // Если Главная, показываем секцию Услуг (так как она у нас под Hero)
+        document.getElementById('services-section').classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    // 2. ЛОГИКА МОДАЛЬНОГО ОКНА
+    const modal = document.getElementById('bookingModal');
+    
+    function openModal() {
+      modal.classList.add('active');
+      // Сброс формы, если она была отправлена
+      document.getElementById('bookingForm').style.display = 'block';
+      document.getElementById('successMsg').style.display = 'none';
+      document.getElementById('submitBtn').innerText = 'Отправить заявку';
+      document.getElementById('submitBtn').disabled = false;
+    }
+
+    function closeModal() {
+      modal.classList.remove('active');
+    }
+
+    // Закрытие по клику вне окна
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    // 3. ИМИТАЦИЯ ОТПРАВКИ ФОРМЫ
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+      e.preventDefault(); // Останавливаем перезагрузку страницы
+      
+      const btn = document.getElementById('submitBtn');
+      btn.innerText = 'Отправка...';
+      btn.disabled = true;
+
+      // Имитация задержки сети (1.5 секунды)
+      setTimeout(() => {
+        // Скрываем форму, показываем сообщение об успехе
+        document.getElementById('bookingForm').style.display = 'none';
+        document.getElementById('successMsg').style.display = 'block';
+      }, 1500);
+    });
+  </script>
+</body>
+</html>
